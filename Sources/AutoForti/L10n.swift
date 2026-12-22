@@ -49,6 +49,7 @@ enum L10n {
 
     // MARK: - Menu Bar
 
+    static let statusError = localized("Error", "エラー")
     static let connect = localized("Connect", "接続")
     static let disconnect = localized("Disconnect", "切断")
     static let settings = localized("Settings...", "設定...")

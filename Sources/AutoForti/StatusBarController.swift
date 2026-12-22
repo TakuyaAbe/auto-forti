@@ -12,8 +12,8 @@ final class StatusBarController {
 
     init() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        setupButton()
         setupMenu()
+        statusItem.menu = menu
         updateState(.disconnected)
     }
 
@@ -21,7 +21,9 @@ final class StatusBarController {
         // Update icon
         let symbolName = state.isConnected ? "lock.shield.fill" : "lock.shield"
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: "VPN")
+            let status = if case .error = state { L10n.statusError } else { state.displayName }
+            button.setAccessibilityLabel("AutoForti, \(status)")
+            button.image = NSImage(systemSymbolName: symbolName, accessibilityDescription: nil)
             button.image?.size = NSSize(width: 18, height: 18)
         }
 
@@ -41,14 +43,6 @@ final class StatusBarController {
     }
 
     // MARK: - Private
-
-    private func setupButton() {
-        if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "lock.shield", accessibilityDescription: "VPN")
-            button.image?.size = NSSize(width: 18, height: 18)
-        }
-        statusItem.menu = menu
-    }
 
     private func setupMenu() {
         statusMenuItem = NSMenuItem(title: L10n.disconnected, action: nil, keyEquivalent: "")
